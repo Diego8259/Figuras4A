@@ -20,7 +20,7 @@ class RectanguloPresenter(private val vista: ContratoRectangulo.Vista) : Contrat
 
     override fun perimetro(base: Float, altura: Float) {
         if(modelo.valida(base, altura)) {
-            val a = modelo.area(base, altura)
+            val a = modelo.perimetro(base, altura)
             vista.showArea(a)
         }else{
             vista.showError(msg="Datos incorrectos")

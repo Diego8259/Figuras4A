@@ -29,14 +29,15 @@ class Rectangulo : AppCompatActivity(), ContratoRectangulo.Vista {
         enableEdgeToEdge()
         setContentView(R.layout.activity_rectangulo)
 
-        //inicializamos elemento a utilizar
+
         val txtaltura: EditText =findViewById<EditText>(R.id.edtaltura)
         val txtbase: EditText =findViewById<EditText>(R.id.edtbase)
         val btnArea: Button =findViewById<Button>(R.id.btnArea)
         val btnPerimetro: Button =findViewById<Button>(R.id.btnPerimetro)
+        val btnVolver: Button=findViewById<Button>(R.id.btnVolver)
         txvResultado=findViewById<TextView>(R.id.txvRes)
 
-        //definimos el presentardor
+
         presentador= RectanguloPresenter(this)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -54,6 +55,9 @@ class Rectangulo : AppCompatActivity(), ContratoRectangulo.Vista {
             val altura=txtaltura.text.toString().toFloat()
             val base=txtbase.text.toString().toFloat()
             presentador.area(base,altura)
+        }
+        btnVolver.setOnClickListener {
+            finish()
         }
     }
 

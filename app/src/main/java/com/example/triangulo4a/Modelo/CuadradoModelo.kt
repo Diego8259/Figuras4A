@@ -3,11 +3,11 @@ package com.example.triangulo4a.Modelo
 import com.example.triangulo4a.Contratos.ContratoCuadrado
 
 class CuadradoModelo: ContratoCuadrado.Modelo {
-    override fun areaC(lado: Float): Float {
+    override fun perimetroC(lado: Float): Float {
         return 4*lado
     }
 
-    override fun perimetroC(lado: Float): Float {
+    override fun areaC(lado: Float): Float {
         return lado*lado
     }
 

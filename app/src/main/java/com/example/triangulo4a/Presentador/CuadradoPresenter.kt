@@ -20,7 +20,7 @@ class CuadradoPresenter(private val vista: ContratoCuadrado.Vista): ContratoCuad
 
     override fun perimetroC(lado: Float) {
         if(modelo.validaC(lado)) {
-            val a = modelo.areaC(lado)
+            val a = modelo.perimetroC(lado)
             vista.showPerimetroC(a)
         }else{
             vista.showErrorC(msg="Datos incorrectos")

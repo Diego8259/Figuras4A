@@ -26,10 +26,11 @@ class Cuadrado : AppCompatActivity(), ContratoCuadrado.Vista {
         enableEdgeToEdge()
         setContentView(R.layout.activity_cuadrado)
 
-        val txtlado: EditText =findViewById<EditText>(R.id.edtLado)
-        val btnArea: Button =findViewById<Button>(R.id.btArea)
-        val btnPerimetro: Button =findViewById<Button>(R.id.btPerimetro)
-        txvResultado=findViewById<TextView>(R.id.textRes)
+        val txtlado: EditText =findViewById<EditText>(R.id.edtlado)
+        val btnArea: Button =findViewById<Button>(R.id.btnArea)
+        val btnPerimetro: Button =findViewById<Button>(R.id.btnPerimetro)
+        val btnVolver: Button=findViewById<Button>(R.id.btnVolver)
+        txvResultado=findViewById<TextView>(R.id.txvRes)
 
 
         presentador= CuadradoPresenter(this)
@@ -49,6 +50,9 @@ class Cuadrado : AppCompatActivity(), ContratoCuadrado.Vista {
             val lado=txtlado.text.toString().toFloat()
             presentador.areaC(lado)
         }
+        btnVolver.setOnClickListener {
+            finish()
+        }
     }
 
     override fun showAreaC(area: Float) {
@@ -56,7 +60,7 @@ class Cuadrado : AppCompatActivity(), ContratoCuadrado.Vista {
     }
 
     override fun showPerimetroC(perimetro: Float) {
-        txvResultado.text="El area es ${perimetro}"
+        txvResultado.text="El perimetro es ${perimetro}"
     }
 
     override fun showErrorC(msg: String) {
